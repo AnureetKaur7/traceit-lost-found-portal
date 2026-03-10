@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>TraceIt - Lost & Found Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+<h1 class="portal-title">TraceIt</h1>
+<p class="portal-subtitle">Lost & Found Portal</p>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<input id="username" placeholder="Username">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p>Don't have an account?</p>
+
+<a href="signup.html">Signup</a>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let usernameInput=document.getElementById("username").value;
+let passwordInput=document.getElementById("password").value;
+
+fetch("/auth/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username:usernameInput,
+password:passwordInput
+})
+})
+.then(res=>res.json())
+.then(data=>{
+
+alert(data.message);
+
+if(data.message==="Login successful"){
+
+localStorage.setItem("username",usernameInput);
+
+window.location="home.html";
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

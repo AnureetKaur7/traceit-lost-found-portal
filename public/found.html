@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Found</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar" id="sidebar">
+<a href="home.html">Home</a>
+<a href="lost.html">Report Lost Item</a>
+<a href="found.html">Report Found Item</a>
+<a href="view.html">View Items</a>
+<a href="contact.html">Contact Us</a>
+</div>
+
+<div class="navbar">
+
+<div>
+<span class="menu-btn" onclick="toggleMenu()">☰</span>
+<span>Lost & Found Portal</span>
+</div>
+
+<div class="profile">
+<div class="avatar" id="avatar"></div>
+<span id="usernameDisplay"></span>
+<button onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<div class="container">
+
+<h3>Report Found Item</h3>
+
+<input id="title" placeholder="Item Name">
+<input id="location" placeholder="Location">
+
+<button onclick="submitFound()">Submit</button>
+
+</div>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("open");
+}
+
+let user=localStorage.getItem("username");
+
+if(!user){
+window.location="login.html";
+}
+
+document.getElementById("usernameDisplay").innerText=user;
+document.getElementById("avatar").innerText=user.charAt(0).toUpperCase();
+
+function logout(){
+localStorage.removeItem("username");
+window.location="login.html";
+}
+
+function submitFound(){
+
+fetch("/items/found",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+title:document.getElementById("title").value,
+location:document.getElementById("location").value
+})
+})
+.then(res=>res.json())
+.then(data=>alert(data.message))
+
+}
+
+</script>
+
+</body>
+</html>

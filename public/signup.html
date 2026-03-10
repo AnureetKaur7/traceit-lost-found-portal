@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Signup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Lost & Found Portal</h1>
+</header>
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<input id="username" placeholder="Enter Username">
+<br>
+
+<input id="password" type="password" placeholder="Enter Password">
+<br>
+
+<button onclick="signup()">Signup</button>
+
+<p>Already have an account?</p>
+
+<a href="login.html">Login</a>
+
+</div>
+
+<script>
+
+function signup(){
+
+let usernameInput = document.getElementById("username").value;
+let passwordInput = document.getElementById("password").value;
+
+fetch("/auth/signup",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+username: usernameInput,
+password: passwordInput
+})
+})
+.then(res => res.json())
+.then(data=>{
+alert(data.message);
+window.location="login.html";
+})
+
+}
+
+</script>
+
+</body>
+</html>
